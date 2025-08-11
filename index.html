@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700">BMI</div>
+        <div>
+          <h1>BMI Calculator</h1>
+          <div class="muted">Quickly calculate your Body Mass Index and see the category.</div>
+        </div>
+      </header>
+
+      <form id="bmiForm" aria-label="BMI form">
+        <div>
+          <label for="weight">Weight</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="weight" type="number" min="0" step="any" placeholder="e.g. 70" required />
+            <select id="weightUnit" aria-label="weight unit">
+              <option value="kg">kg</option>
+              <option value="lb">lb</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="height">Height</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="height" type="number" min="0" step="any" placeholder="e.g. 170" required />
+            <select id="heightUnit" aria-label="height unit">
+              <option value="cm">cm</option>
+              <option value="m">m</option>
+              <option value="in">in</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="age">Age (optional)</label>
+          <input id="age" type="number" min="1" step="1" placeholder="e.g. 28" />
+        </div>
+
+        <div style="display:flex;flex-direction:column;justify-content:flex-end">
+          <label class="muted">Actions</label>
+          <div style="display:flex;gap:8px">
+            <button id="calcBtn" type="submit" class="btn">Calculate</button>
+            <button id="resetBtn" type="button" class="btn secondary">Reset</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="output" class="result" aria-live="polite" style="display:none">
+        <div>
+          <div class="bignum" id="bmiValue">--</div>
+          <div class="muted">BMI</div>
+        </div>
+        <div>
+          <div id="bmiCategory" class="category">--</div>
+          <div class="muted" id="bmiAdvice">&nbsp;</div>
+        </div>
+      </div>
+
+      <div class="history">
+        <div class="muted">Recent calculations</div>
+        <ul id="historyList"></ul>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
